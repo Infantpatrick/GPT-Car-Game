@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10171b" />
+  <title>STRADA — Passo Sera</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game" aria-label="Strada scenic driving game">
+    <canvas id="world" aria-label="Driving view. Use W or the up arrow to accelerate, A and D to steer."></canvas>
+    <div class="vignette"></div>
+    <header class="hud top-left" id="routeHud"><div class="eyebrow"><span id="routeTitle">LAGO DI SERA</span><i></i></div><div class="destination"><span class="diamond">◆</span><strong id="nextStop">Bosco Verde</strong><small id="distance">2.5 MI</small></div></header>
+    <div class="hud top-right" id="quickHud"><button class="icon-button" id="audioButton" title="Toggle audio · M" aria-label="Toggle audio">◖))</button><button class="icon-button" id="pauseButton" title="Pause · Escape" aria-label="Pause">Ⅱ</button></div>
+    <div class="warning hidden" id="warning"><span class="warning-icon">▥</span><span><strong id="warningTitle">Front right losing pressure</strong><small>Press R to repair</small></span><kbd>R</kbd></div>
+    <div class="map hud" id="miniMap" aria-label="Route ahead"><svg viewBox="0 0 120 120" role="img"><circle cx="60" cy="60" r="56"/><path d="M34 105 C 22 80,72 77,56 55 S 24 35,53 21 S 84 10,89 -6"/><path id="miniProgress" d="M34 105 C 22 80,72 77,56 55 S 24 35,53 21 S 84 10,89 -6"/><path id="playerMarker" d="M0 -8 L6 6 L0 4 L-6 6Z"/></svg></div>
+    <div class="speed hud" id="speedHud"><div class="speed-top"><span id="gear">3</span><span class="unit">MPH</span></div><strong id="speed">43</strong><div class="speed-bottom"><span id="driveMode">TOUR</span><span class="assist"><i></i> ABS <i></i> TCS</span></div><div class="speed-arc"><b></b></div></div>
+    <div class="toast" id="toast"></div>
+    <section class="overlay hidden" id="menu" aria-live="polite"><div class="menu-panel"><div class="brand">STRADA</div><h1 id="panelTitle">PAUSE</h1><div id="panelContent"></div><div class="menu-footer"><span id="footerHint">↵ Select</span><button id="backButton">Esc&nbsp; Back</button></div></div></section>
+    <div class="start-hint" id="startHint"><span>W</span> DRIVE <b>·</b> <span>A</span><span>D</span> STEER</div>
+    <div class="mobile-controls" id="mobileControls"><button data-action="left" aria-label="Steer left">◀</button><button data-action="accelerate" aria-label="Accelerate">▲</button><button data-action="right" aria-label="Steer right">▶</button><button data-action="brake" aria-label="Brake">▼</button></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
